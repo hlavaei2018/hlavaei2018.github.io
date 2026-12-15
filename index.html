@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کالامهر | هر کالا، یک انتخاب هوشمند</title>
+<style>
+:root{--teal:#073d3b;--teal2:#0c625c;--gold:#d6ad55;--cream:#f7f3e9;--ink:#172b2a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(120deg,#052d2d,#0c625c);color:#fff;padding:18px 5%;border-bottom:4px solid var(--gold)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:28px;font-weight:900;color:#f4d58b}.brand small{display:block;font-size:12px;color:#d9e7df;font-weight:400;margin-top:5px}
+nav a{color:#fff;text-decoration:none;margin:0 10px;font-size:14px}.hero{padding:52px 5%;background:radial-gradient(circle at 80% 20%,#1a7167,#073d3b 55%,#052d2d);color:#fff}
+.hero h1{font-size:clamp(28px,5vw,48px);margin:0 0 14px}.hero p{color:#d7e7df;line-height:2;max-width:680px}.btn{display:inline-block;background:var(--gold);color:#1d2b26;padding:12px 22px;border-radius:9px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.wrap{max-width:1100px;margin:auto;padding:28px 5%}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.section-title h2{margin:0;color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}.card{background:#fff;border:1px solid #e8e0d0;border-radius:14px;padding:18px;box-shadow:0 5px 18px #153d3510}.tag{display:inline-block;background:#e9f3ef;color:#17665d;border-radius:20px;padding:5px 10px;font-size:12px}.product-icon{font-size:42px;background:#f4f0e5;border-radius:12px;text-align:center;padding:18px;margin-bottom:12px}.price{font-size:20px;font-weight:bold;color:var(--teal);margin:12px 0}.muted{color:#66736f;font-size:13px;line-height:1.9}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:15px}label{font-size:13px;color:#4c5c57}input{width:100%;padding:12px;border:1px solid #d8ded8;border-radius:8px;margin-top:6px;font:inherit}.result{background:#e8f2ed;border-radius:10px;padding:15px;margin-top:14px;font-weight:bold;color:#07534b}
+footer{background:#052d2d;color:#d9e7df;padding:25px 5%;text-align:center;margin-top:30px;font-size:13px}
+@media(max-width:600px){nav{width:100%}nav a{margin:0 0 0 12px}.hero{padding-top:38px}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">کالامهر <small>هر کالا، یک انتخاب هوشمند</small></div><nav><a href="#products">محصولات</a><a href="#profit">محاسبه سود</a><a href="#about">درباره ما</a></nav></div></header>
+<section class="hero"><span class="tag">فروشگاه اینترنتی چندمنظوره</span><h1>خرید هوشمند، انتخاب مطمئن</h1><p>در کالامهر کالاهای منتخب را بررسی کنید، قیمت‌ها را مقایسه کنید و با آگاهی بیشتری خرید کنید. این نسخه، پیش‌نمایش اولیه فروشگاه است.</p><a class="btn" href="#products">مشاهده کالاهای منتخب</a></section>
+<main class="wrap">
+<section id="products"><div class="section-title"><h2>کالاهای منتخب</h2><span class="muted">نمونه نمایشی؛ هنوز به داده زنده متصل نیست</span></div>
+<div class="grid">
+<article class="card"><div class="product-icon">🎧</div><span class="tag">کالای دیجیتال</span><h3>هدفون بی‌سیم</h3><p class="muted">نمونه محصول برای نمایش چیدمان فروشگاه</p><div class="price">۱٬۲۵۰٬۰۰۰ تومان</div><button class="btn" onclick="alert('ثبت سفارش در نسخه بعدی فعال می‌شود.')">مشاهده و سفارش</button></article>
+<article class="card"><div class="product-icon">⌚</div><span class="tag">لوازم جانبی</span><h3>ساعت هوشمند</h3><p class="muted">مشخصات و موجودی پس از اتصال پنل مدیریت ثبت می‌شود.</p><div class="price">۲٬۴۸۰٬۰۰۰ تومان</div><button class="btn" onclick="alert('ثبت سفارش در نسخه بعدی فعال می‌شود.')">مشاهده و سفارش</button></article>
+<article class="card"><div class="product-icon">🏠</div><span class="tag">خانه و آشپزخانه</span><h3>چراغ مطالعه</h3><p class="muted">قیمت‌ها در این پیش‌نمایش فرضی هستند.</p><div class="price">۶۸۰٬۰۰۰ تومان</div><button class="btn" onclick="alert('ثبت سفارش در نسخه بعدی فعال می‌شود.')">مشاهده و سفارش</button></article>
+</div></section>
+<section id="profit" style="margin-top:42px"><h2>محاسبه‌گر سود کالا</h2><p class="muted">هزینه خرید و هزینه‌های جانبی را وارد کنید تا سود تقریبی فروش محاسبه شود.</p>
+<div class="card"><div class="calc"><label>قیمت خرید (تومان)<input id="buy" type="number" value="500000"></label><label>قیمت فروش (تومان)<input id="sell" type="number" value="700000"></label><label>هزینه ارسال و بسته‌بندی (تومان)<input id="cost" type="number" value="30000"></label></div><div class="result" id="result">سود تقریبی: ۱۷۰٬۰۰۰ تومان</div></div></section>
+<section id="about" style="margin-top:38px"><h2>درباره کالامهر</h2><p class="muted">کالامهر یک فروشگاه چندمنظوره با هویت بصری الهام‌گرفته از هنر و معماری ایران است. هدف ما ارائه اطلاعات روشن درباره قیمت، هزینه و انتخاب کالا است.</p></section>
+</main><footer>© کالامهر — نسخه اولیه نمایشی فروشگاه</footer>
+<script>
+const fmt=n=>new Intl.NumberFormat('fa-IR').format(n);
+function calc(){let b=+(buy.value||0),s=+(sell.value||0),c=+(cost.value||0);result.textContent='سود تقریبی: '+fmt(s-b-c)+' تومان';}
+['buy','sell','cost'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+</script></body></html>
