@@ -1,34 +1,68 @@
-1<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>کالامهر | خرید هوشمند</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کالامهر | مقایسه قیمت</title>
 <style>
-body{font-family:tahoma;background:#f7f3e9;margin:0;color:#12483f}
-header{background:#075247;color:white;padding:25px;text-align:center}
-h1{color:#e4bd61}
-main{padding:20px;text-align:center}
-.card{background:white;border-radius:15px;padding:20px;margin:15px auto;max-width:400px}
-button{background:#d9ad50;border:0;padding:13px 25px;border-radius:8px;font-size:16px}
-a{color:#075247}
+*{box-sizing:border-box}
+body{margin:0;font-family:tahoma;background:#f7f3e9;color:#12483f}
+header{background:#075247;color:white;padding:30px;text-align:center}
+header h1{color:#e4bd61;font-size:38px}
+main{max-width:850px;margin:auto;padding:20px}
+.card{background:white;padding:22px;border-radius:15px;margin:18px 0;box-shadow:0 3px 12px #ddd}
+input{width:100%;padding:16px;border:2px solid #d9ad50;border-radius:10px;font-size:17px}
+button{background:#d9ad50;border:0;padding:14px 20px;border-radius:9px;margin:5px;cursor:pointer;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+a{display:block;text-decoration:none;color:#075247;background:#f7f3e9;padding:16px;margin:10px 0;border-radius:10px;text-align:center}
+h2{color:#075247}
+footer{background:#075247;color:white;text-align:center;padding:25px}
 </style>
 </head>
 <body>
 <header>
 <h1>کالامهر</h1>
-هر کالا، یک انتخاب هوشمند
+<p>هر کالا، یک انتخاب هوشمند</p>
 </header>
 <main>
-<h2>خرید هوشمند، انتخاب مطمئن</h2>
-<p>قیمت محصولات پرفروش را مقایسه کنید.</p>
 <div class="card">
-<h3>محصولات پرفروش</h3>
-<p>دیجی‌کالا | ترب | دیوار</p>
-<a href="https://www.digikala.com/">دیجی‌کالا</a><br><br>
-<a href="https://torob.com/">ترب</a><br><br>
-<a href="https://divar.ir/">دیوار</a>
+<h2>جست‌وجوی کالا</h2>
+<input id="product" placeholder="نام کالای موردنظر را بنویسید">
+<button onclick="searchProduct()">مقایسه قیمت</button>
+</div>
+<div class="card">
+<h2>دسته‌بندی کالاهای پرفروش</h2>
+<div class="grid">
+<button onclick="choose('گوشی موبایل')">📱 گوشی موبایل</button>
+<button onclick="choose('لپ تاپ')">💻 لپ‌تاپ</button>
+<button onclick="choose('هدفون')">🎧 هدفون</button>
+<button onclick="choose('ساعت هوشمند')">⌚ ساعت هوشمند</button>
+<button onclick="choose('تلویزیون')">📺 تلویزیون</button>
+<button onclick="choose('لوازم خانگی')">🏠 لوازم خانگی</button>
+<button onclick="choose('کنسول بازی')">🎮 کنسول بازی</button>
+<button onclick="choose('لوازم خودرو')">🚗 لوازم خودرو</button>
+</div>
+</div>
+<div class="card">
+<h2>نتایج جست‌وجو</h2>
+<div id="results">نام کالا را جست‌وجو کنید.</div>
 </div>
 </main>
+<footer>کالامهر | خرید هوشمند، انتخاب مطمئن</footer>
+<script>
+function choose(name){
+document.getElementById('product').value=name;
+searchProduct();
+}
+function searchProduct(){
+let p=document.getElementById('product').value.trim();
+if(!p){alert('نام کالا را وارد کنید');return;}
+let q=encodeURIComponent(p);
+document.getElementById('results').innerHTML=
+'<a target="_blank" href="https://www.digikala.com/search/?q='+q+'">🛒 مشاهده در دیجی‌کالا</a>'+
+'<a target="_blank" href="https://torob.com/search/?query='+q+'">🔎 مقایسه قیمت در ترب</a>'+
+'<a target="_blank" href="https://divar.ir/s/'+q+'">🏷 مشاهده در دیوار</a>';
+}
+</script>
 </body>
 </html>
