@@ -3,65 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>کالامهر | مقایسه قیمت</title>
+<title>کالامهر | فروشگاه اینترنتی</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:tahoma;background:#f7f3e9;color:#12483f}
-header{background:#075247;color:white;padding:30px;text-align:center}
-header h1{color:#e4bd61;font-size:38px}
-main{max-width:850px;margin:auto;padding:20px}
-.card{background:white;padding:22px;border-radius:15px;margin:18px 0;box-shadow:0 3px 12px #ddd}
-input{width:100%;padding:16px;border:2px solid #d9ad50;border-radius:10px;font-size:17px}
-button{background:#d9ad50;border:0;padding:14px 20px;border-radius:9px;margin:5px;cursor:pointer;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-a{display:block;text-decoration:none;color:#075247;background:#f7f3e9;padding:16px;margin:10px 0;border-radius:10px;text-align:center}
+header{background:#075247;color:white;padding:25px;text-align:center}
+h1{color:#e4bd61;font-size:34px}
+main{max-width:750px;margin:auto;padding:15px}
+.card{background:white;padding:20px;border-radius:15px;margin:18px 0;box-shadow:0 3px 12px #ddd}
+input,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #d9ad50;border-radius:9px;font-size:16px}
+button,.link{display:block;width:100%;padding:15px;margin:10px 0;border:0;border-radius:9px;background:#d9ad50;color:#12483f;text-align:center;text-decoration:none;font-size:16px;cursor:pointer}
 h2{color:#075247}
-footer{background:#075247;color:white;text-align:center;padding:25px}
+footer{background:#075247;color:white;text-align:center;padding:20px}
 </style>
 </head>
 <body>
 <header>
 <h1>کالامهر</h1>
-<p>هر کالا، یک انتخاب هوشمند</p>
+<p>خرید هوشمند، انتخاب مطمئن</p>
 </header>
 <main>
 <div class="card">
-<h2>جست‌وجوی کالا</h2>
-<input id="product" placeholder="نام کالای موردنظر را بنویسید">
-<button onclick="searchProduct()">مقایسه قیمت</button>
+<h2>ثبت سفارش</h2>
+<input id="product" placeholder="نام کالای موردنظر">
+<input id="name" placeholder="نام و نام خانوادگی">
+<input id="phone" placeholder="شماره موبایل">
+<textarea id="address" placeholder="آدرس کامل تحویل کالا"></textarea>
+<input id="count" type="number" min="1" value="1" placeholder="تعداد">
+<button onclick="order()">ثبت و ارسال سفارش</button>
 </div>
 <div class="card">
-<h2>دسته‌بندی کالاهای پرفروش</h2>
-<div class="grid">
-<button onclick="choose('گوشی موبایل')">📱 گوشی موبایل</button>
-<button onclick="choose('لپ تاپ')">💻 لپ‌تاپ</button>
-<button onclick="choose('هدفون')">🎧 هدفون</button>
-<button onclick="choose('ساعت هوشمند')">⌚ ساعت هوشمند</button>
-<button onclick="choose('تلویزیون')">📺 تلویزیون</button>
-<button onclick="choose('لوازم خانگی')">🏠 لوازم خانگی</button>
-<button onclick="choose('کنسول بازی')">🎮 کنسول بازی</button>
-<button onclick="choose('لوازم خودرو')">🚗 لوازم خودرو</button>
-</div>
-</div>
-<div class="card">
-<h2>نتایج جست‌وجو</h2>
-<div id="results">نام کالا را جست‌وجو کنید.</div>
+<h2>ارتباط با کالامهر</h2>
+<a class="link" href="https://wa.me/989192550104">سفارش از واتساپ</a>
+<a class="link" href="https://rubika.ir/lavaeih2018">ارتباط در روبیکا</a>
+<a class="link" href="https://eitaa.com/lavaeih2018">ارتباط در ایتا</a>
 </div>
 </main>
-<footer>کالامهر | خرید هوشمند، انتخاب مطمئن</footer>
+<footer>کالامهر | همراه خرید شما</footer>
 <script>
-function choose(name){
-document.getElementById('product').value=name;
-searchProduct();
-}
-function searchProduct(){
+function order(){
 let p=document.getElementById('product').value.trim();
-if(!p){alert('نام کالا را وارد کنید');return;}
-let q=encodeURIComponent(p);
-document.getElementById('results').innerHTML=
-'<a target="_blank" href="https://www.digikala.com/search/?q='+q+'">🛒 مشاهده در دیجی‌کالا</a>'+
-'<a target="_blank" href="https://torob.com/search/?query='+q+'">🔎 مقایسه قیمت در ترب</a>'+
-'<a target="_blank" href="https://divar.ir/s/'+q+'">🏷 مشاهده در دیوار</a>';
+let n=document.getElementById('name').value.trim();
+let t=document.getElementById('phone').value.trim();
+let a=document.getElementById('address').value.trim();
+let c=document.getElementById('count').value;
+if(!p||!n||!t||!a){alert('لطفاً همه اطلاعات را تکمیل کنید');return;}
+let msg='سفارش جدید کالامهر\nکالا: '+p+'\nنام: '+n+'\nموبایل: '+t+'\nآدرس: '+a+'\nتعداد: '+c;
+window.location.href='https://wa.me/989192550104?text='+encodeURIComponent(msg);
 }
 </script>
 </body>
