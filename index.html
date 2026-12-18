@@ -10,166 +10,101 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
 header{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;text-align:center;padding:25px 14px 22px}
-.logo{font-size:30px;color:#f0d58e}
-header h1{margin:0;font-size:30px}
-header p{margin:5px 0 16px}
+.logo{font-size:30px;color:#f0d58e}header h1{margin:0;font-size:30px}header p{margin:5px 0 16px}
 .search{display:flex;gap:8px;max-width:620px;margin:auto}
-input,select,textarea{font:inherit}
-.search input{min-width:0;flex:1;padding:12px;border:0;border-radius:9px}
+input,select,textarea{font:inherit}.search input{min-width:0;flex:1;padding:12px;border:0;border-radius:9px}
 button,.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--gold);color:#263b32;font-weight:bold;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
-.container{max-width:1100px;margin:auto;padding:16px}
-h2{color:var(--green);text-align:center;margin:18px 0 12px}
+.container{max-width:1100px;margin:auto;padding:16px}h2{color:var(--green);text-align:center;margin:18px 0 12px}
 .categories{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 22px}
-.categories button{background:#fff;border:1px solid #d9e0dc}
-.categories button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.categories button{background:#fff;border:1px solid #d9e0dc}.categories button.active{background:var(--green);color:#fff;border-color:var(--green)}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px}
-.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #173d3212;text-align:center;padding-bottom:14px}
-.art{height:150px;display:grid;place-items:center;background:linear-gradient(145deg,#e8eee8,#f7f3e7)}
-.art{overflow:hidden}.art img{width:100%;height:100%;object-fit:contain;padding:12px;display:block}.art .fallback{font-size:54px}
-.card h3{font-size:15px;margin:10px 5px 4px}
-.card p{font-size:12px;color:#687773;margin:0 5px 9px}
-.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
-.actions a{font-size:12px;padding:8px 10px;background:var(--green);color:#fff}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 3px 12px #173d3212;text-align:center;padding-bottom:14px}
+.art{height:180px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#e8eee8,#f7f3e7)}
+.art svg{width:100%;height:100%;display:block}
+.card h3{font-size:16px;margin:10px 5px 4px}.card p{font-size:12px;color:#687773;margin:0 5px 9px}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}.actions a{font-size:12px;padding:8px 10px;background:var(--green);color:#fff;border-radius:0}
 .actions a.gold{background:var(--gold);color:#243b38}
 .panel{background:#fff;border-radius:14px;padding:18px;margin:25px auto;max-width:720px;box-shadow:0 3px 12px #173d3212}
-.panel h2{margin-top:0}
-form{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-form label{font-size:13px;font-weight:bold}
-form input,form select,form textarea{width:100%;margin-top:5px;padding:11px;border:1px solid #d5ded9;border-radius:8px;background:#fff}
-form .wide{grid-column:1/-1}
-form textarea{min-height:75px;resize:vertical}
+.panel h2{margin-top:0}form{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+form label{font-size:13px;font-weight:bold}form input,form select,form textarea{width:100%;margin-top:5px;padding:11px;border:1px solid #d5ded9;border-radius:8px;background:#fff}
+form .wide{grid-column:1/-1}form textarea{min-height:75px;resize:vertical}
 .submit{grid-column:1/-1;background:var(--green);color:white;padding:13px}
 .note{font-size:12px;color:#65736e;text-align:center;margin:10px 0 0}
 .contact{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:12px}
 .contact a{background:#e8efe9;color:var(--green);border:1px solid #d5e1d9}
-footer{background:#064b44;color:#fff;text-align:center;padding:22px 12px;margin-top:30px}
-footer strong{color:#f0d58e}
-@media(max-width:520px){form{grid-template-columns:1fr}.panel{padding:14px}.art{height:135px}}
+footer{background:#064b44;color:#fff;text-align:center;padding:22px 12px;margin-top:30px}footer strong{color:#f0d58e}
+@media(max-width:520px){form{grid-template-columns:1fr}.panel{padding:14px}.art{height:150px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">❖</div>
-  <h1>کالامهر</h1>
-  <p>خرید آگاهانه، انتخاب هوشمند</p>
-  <div class="search">
-    <input id="search" type="search" placeholder="نام کالا را جست‌وجو کنید">
-    <button type="button" onclick="renderProducts()">جستجو</button>
-  </div>
-</header>
-
+<header><div class="logo">❖</div><h1>کالامهر</h1><p>خرید آگاهانه، انتخاب هوشمند</p>
+<div class="search"><input id="search" type="search" placeholder="نام کالا را جست‌وجو کنید"><button type="button" onclick="renderProducts()">جستجو</button></div></header>
 <main class="container">
-  <h2>دسته‌بندی کالاها</h2>
-  <div class="categories" id="categories">
-    <button class="active" data-cat="همه">همه کالاها</button>
-    <button data-cat="موبایل">موبایل</button>
-    <button data-cat="لپ‌تاپ">لپ‌تاپ</button>
-    <button data-cat="هدفون">هدفون</button>
-    <button data-cat="ساعت">ساعت هوشمند</button>
-    <button data-cat="تلویزیون">تلویزیون</button>
-    <button data-cat="خانه">لوازم خانگی</button>
-    <button data-cat="بازی">کنسول بازی</button>
-    <button data-cat="خودرو">لوازم خودرو</button>
-  </div>
-
-  <h2>محصولات منتخب</h2>
-  <div class="products" id="products"></div>
-
-  <section class="panel" id="order">
-    <h2>ثبت درخواست سفارش</h2>
-    <form id="orderForm">
-      <label>نام کالا
-        <select id="product" required>
-          <option value="">انتخاب کالا</option>
-          <option>گوشی موبایل</option><option>لپ‌تاپ</option>
-          <option>هدفون بی‌سیم</option><option>ساعت هوشمند</option>
-          <option>تلویزیون</option><option>لوازم خانگی</option>
-          <option>کنسول بازی</option><option>لوازم خودرو</option>
-          <option>کالای دیگر</option>
-        </select>
-      </label>
-      <label>تعداد
-        <input id="quantity" type="number" min="1" value="1" required>
-      </label>
-      <label>نام و نام خانوادگی
-        <input id="customer" type="text" autocomplete="name" required>
-      </label>
-      <label>شماره موبایل
-        <input id="phone" type="tel" inputmode="tel" autocomplete="tel" required>
-      </label>
-      <label class="wide">آدرس تحویل
-        <textarea id="address" required></textarea>
-      </label>
-      <label class="wide">توضیحات (اختیاری)
-        <textarea id="details"></textarea>
-      </label>
-      <button class="submit" type="submit">آماده‌سازی سفارش و کپی متن</button>
-    </form>
-    <p class="note" id="orderStatus">پس از آماده‌سازی، متن سفارش کپی می‌شود؛ آن را برای فروشگاه در روبیکا یا ایتا ارسال کنید.</p>
-    <div class="contact">
-      <a class="btn" href="https://rubika.ir/lavaeih2018" target="_blank" rel="noopener">ارتباط با فروشگاه در روبیکا</a>
-      <a class="btn" href="https://eitaa.com/lavaeih2018" target="_blank" rel="noopener">ارتباط با فروشگاه در ایتا</a>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <strong>کالامهر</strong>
-  <div>خرید آگاهانه، انتخاب هوشمند</div>
-  <small>برای استعلام قیمت و ثبت سفارش با فروشگاه در ارتباط باشید.</small>
-</footer>
-
+<h2>دسته‌بندی کالاها</h2>
+<div class="categories" id="categories">
+<button class="active" data-cat="همه">همه کالاها</button><button data-cat="موبایل">موبایل</button><button data-cat="لپ‌تاپ">لپ‌تاپ</button><button data-cat="هدفون">هدفون</button><button data-cat="ساعت">ساعت هوشمند</button><button data-cat="تلویزیون">تلویزیون</button><button data-cat="خانه">لوازم خانگی</button><button data-cat="بازی">کنسول بازی</button><button data-cat="خودرو">لوازم خودرو</button>
+</div>
+<h2>محصولات منتخب</h2><div class="products" id="products"></div>
+<section class="panel" id="order"><h2>ثبت درخواست سفارش</h2>
+<form id="orderForm">
+<label>نام کالا<select id="product" required><option value="">انتخاب کالا</option><option>گوشی موبایل</option><option>لپ‌تاپ</option><option>هدفون بی‌سیم</option><option>ساعت هوشمند</option><option>تلویزیون</option><option>لوازم خانگی</option><option>کنسول بازی</option><option>لوازم خودرو</option><option>کالای دیگر</option></select></label>
+<label>تعداد<input id="quantity" type="number" min="1" value="1" required></label>
+<label>نام و نام خانوادگی<input id="customer" type="text" autocomplete="name" required></label>
+<label>شماره موبایل<input id="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+<label class="wide">آدرس تحویل<textarea id="address" required></textarea></label>
+<label class="wide">توضیحات (اختیاری)<textarea id="details"></textarea></label>
+<button class="submit" type="submit">آماده‌سازی سفارش و کپی متن</button></form>
+<p class="note" id="orderStatus">پس از آماده‌سازی، متن سفارش کپی می‌شود؛ آن را برای فروشگاه در روبیکا یا ایتا ارسال کنید.</p>
+<div class="contact"><a class="btn" href="https://rubika.ir/lavaeih2018" target="_blank" rel="noopener">ارتباط با فروشگاه در روبیکا</a><a class="btn" href="https://eitaa.com/lavaeih2018" target="_blank" rel="noopener">ارتباط با فروشگاه در ایتا</a></div>
+</section></main>
+<footer><strong>کالامهر</strong><div>خرید آگاهانه، انتخاب هوشمند</div><small>برای استعلام قیمت و ثبت سفارش با فروشگاه در ارتباط باشید.</small></footer>
 <script>
-const products = [
- {name:"گوشی موبایل",cat:"موبایل",emoji:"📱",bg:"#e7eee9",img:"https://images.unsplash.com/photo-1511709268805-0b7b8b6a8b8b?auto=format&fit=crop&w=700&q=85"},
- {name:"لپ‌تاپ",cat:"لپ‌تاپ",emoji:"💻",bg:"#e8ebf1",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=85"},
- {name:"هدفون بی‌سیم",cat:"هدفون",emoji:"🎧",bg:"#f0e9e2",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85"},
- {name:"ساعت هوشمند",cat:"ساعت",emoji:"⌚",bg:"#e9ece5",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85"},
- {name:"تلویزیون",cat:"تلویزیون",emoji:"📺",bg:"#e5edf0",img:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=700&q=85"},
- {name:"لوازم خانگی",cat:"خانه",emoji:"🏠",bg:"#f0ece2",img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=85"},
- {name:"کنسول بازی",cat:"بازی",emoji:"🎮",bg:"#e9e7f0",img:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=700&q=85"},
- {name:"لوازم خودرو",cat:"خودرو",emoji:"🚘",bg:"#e7eceb",img:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=85"}
-];
+const products=[
+{name:"گوشی موبایل",cat:"موبایل",emoji:"📱",bg:"#e7eee9",kind:"phone"},
+{name:"لپ‌تاپ",cat:"لپ‌تاپ",emoji:"💻",bg:"#e8ebf1",kind:"laptop"},
+{name:"هدفون بی‌سیم",cat:"هدفون",emoji:"🎧",bg:"#f0e9e2",kind:"headphones"},
+{name:"ساعت هوشمند",cat:"ساعت",emoji:"⌚",bg:"#e9ece5",kind:"watch"},
+{name:"تلویزیون",cat:"تلویزیون",emoji:"📺",bg:"#e5edf0",kind:"tv"},
+{name:"لوازم خانگی",cat:"خانه",emoji:"🏠",bg:"#f0ece2",kind:"home"},
+{name:"کنسول بازی",cat:"بازی",emoji:"🎮",bg:"#e9e7f0",kind:"game"},
+{name:"لوازم خودرو",cat:"خودرو",emoji:"🚘",bg:"#e7eceb",kind:"car"}];
+function illustration(p){
+const common='stroke="#244b45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"';
+let shape='';
+switch(p.kind){
+case'phone':shape=`<rect x="135" y="22" width="130" height="216" rx="22" fill="#243b4a" ${common}/><rect x="146" y="42" width="108" height="172" rx="12" fill="#8fc7c0"/><circle cx="200" cy="226" r="5" fill="#d9ad4d"/>`;break;
+case'laptop':shape=`<rect x="92" y="42" width="216" height="142" rx="12" fill="#314b5a" ${common}/><rect x="104" y="54" width="192" height="118" rx="5" fill="#9bcac4"/><path d="M65 194h270l25 22q3 8-10 8H50q-12 0-10-8z" fill="#c3cbd0" ${common}/>`;break;
+case'headphones':shape=`<path d="M105 145v-28a95 95 0 0 1 190 0v28" fill="none" ${common}/><rect x="88" y="130" width="48" height="92" rx="20" fill="#d9ad4d" ${common}/><rect x="264" y="130" width="48" height="92" rx="20" fill="#d9ad4d" ${common}/>`;break;
+case'watch':shape=`<path d="M160 15h80l12 65H148zM148 180h104l-12 65h-80z" fill="#d9ad4d" ${common}/><rect x="125" y="65" width="150" height="130" rx="28" fill="#293e4b" ${common}/><rect x="140" y="80" width="120" height="100" rx="18" fill="#9bcac4"/><path d="M200 95v35l25 15" fill="none" stroke="#24534c" stroke-width="7"/>`;break;
+case'tv':shape=`<rect x="48" y="48" width="304" height="160" rx="13" fill="#263b48" ${common}/><rect x="61" y="61" width="278" height="134" rx="5" fill="#8fc7c0"/><path d="M160 222h80m-40-14v20" ${common} fill="none"/>`;break;
+case'home':shape=`<path d="M75 125 200 30l125 95v115H75z" fill="#d9ad4d" ${common}/><rect x="165" y="145" width="70" height="95" rx="5" fill="#fff4d8" ${common}/><rect x="95" y="140" width="48" height="48" fill="#9bcac4" ${common}/>`;break;
+case'game':shape=`<path d="M95 100q-35 0-45 45l-15 55q-8 40 30 40 20 0 45-35h180q25 35 45 35 38 0 30-40l-15-55q-10-45-45-45z" fill="#344b5a" ${common}/><path d="M105 145v55m-27-28h54" stroke="#f3d27e" stroke-width="12"/><circle cx="275" cy="155" r="10" fill="#f3d27e"/><circle cx="305" cy="185" r="10" fill="#8fc7c0"/>`;break;
+case'car':shape=`<path d="m75 165 28-65q8-18 30-18h135q22 0 34 22l35 61 18 18v43H45v-43z" fill="#8fc7c0" ${common}/><path d="m125 100-25 62h200l-32-62z" fill="#eaf4ef" ${common}/><circle cx="105" cy="220" r="25" fill="#263b48" ${common}/><circle cx="295" cy="220" r="25" fill="#263b48" ${common}/>`;break;
+}
+return `<svg viewBox="0 0 400 260" role="img" aria-label="${p.name}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${p.bg}"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="400" height="260" fill="url(#g)"/><circle cx="200" cy="130" r="112" fill="#ffffff" opacity=".38"/>${shape}</svg>`;
+}
 let activeCategory="همه";
 function renderProducts(){
- const term=document.getElementById("search").value.trim().toLowerCase();
- const list=products.filter(p=>(activeCategory==="همه"||p.cat===activeCategory)&&p.name.toLowerCase().includes(term));
- document.getElementById("products").innerHTML=list.map(p=>`
- <article class="card">
-   <div class="art" style="background:${p.bg}">
-     <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.outerHTML='<span class=\'fallback\'>${p.emoji}</span>'">
-   </div>
-   <h3>${p.name}</h3><p>برای استعلام قیمت و موجودی</p>
-   <div class="actions">
-     <a href="https://www.digikala.com/search/?q=${encodeURIComponent(p.name)}" target="_blank" rel="noopener">دیجی‌کالا</a>
-     <a class="gold" href="https://torob.com/search/?query=${encodeURIComponent(p.name)}" target="_blank" rel="noopener">ترب</a>
-     <a href="https://divar.ir/s/iran?q=${encodeURIComponent(p.name)}" target="_blank" rel="noopener">دیوار</a>
-     <a href="#order" onclick="chooseProduct('${p.name}')">درخواست خرید</a>
-   </div>
- </article>`).join("")||"<p>کالایی پیدا نشد.</p>";
+const term=document.getElementById("search").value.trim().toLowerCase();
+const list=products.filter(p=>(activeCategory==="همه"||p.cat===activeCategory)&&p.name.toLowerCase().includes(term));
+document.getElementById("products").innerHTML=list.map(p=>`
+<article class="card"><div class="art" style="background:${p.bg}">${illustration(p)}</div>
+<h3>${p.name}</h3><p>برای استعلام قیمت و موجودی</p>
+<div class="actions">
+<a href="https://www.digikala.com/search/?q=${encodeURIComponent(p.name)}" target="_blank" rel="noopener">دیجی‌کالا</a>
+<a class="gold" href="https://torob.com/search/?query=${encodeURIComponent(p.name)}" target="_blank" rel="noopener">ترب</a>
+<a href="https://divar.ir/s/iran?q=${encodeURIComponent(p.name)}" target="_blank" rel="noopener">دیوار</a>
+<a href="#order" onclick="chooseProduct('${p.name}')">درخواست خرید</a></div></article>`).join("")||"<p>کالایی پیدا نشد.</p>";
 }
 function chooseProduct(name){document.getElementById("product").value=name;document.getElementById("order").scrollIntoView({behavior:"smooth"});}
-document.getElementById("categories").addEventListener("click",e=>{
- const b=e.target.closest("button[data-cat]");if(!b)return;
- activeCategory=b.dataset.cat;
- document.querySelectorAll("#categories button").forEach(x=>x.classList.toggle("active",x===b));
- renderProducts();
-});
+document.getElementById("categories").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;activeCategory=b.dataset.cat;document.querySelectorAll("#categories button").forEach(x=>x.classList.toggle("active",x===b));renderProducts();});
 document.getElementById("search").addEventListener("input",renderProducts);
 document.getElementById("orderForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const message=`درخواست سفارش کالامهر\nکالا: ${document.getElementById("product").value}\nتعداد: ${document.getElementById("quantity").value}\nنام: ${document.getElementById("customer").value}\nموبایل: ${document.getElementById("phone").value}\nآدرس: ${document.getElementById("address").value}\nتوضیحات: ${document.getElementById("details").value}`;
- let copied=false;
- try{await navigator.clipboard.writeText(message);copied=true;}catch(err){
-   const area=document.createElement("textarea");area.value=message;document.body.appendChild(area);area.select();
-   copied=document.execCommand("copy");area.remove();
- }
- document.getElementById("orderStatus").textContent=copied
-   ? "متن سفارش کپی شد؛ در صفحه روبیکا آن را جای‌گذاری و ارسال کنید."
-   : "متن سفارش آماده نشد؛ لطفاً دوباره تلاش کنید.";
- if(copied) window.open("https://rubika.ir/lavaeih2018","_blank","noopener");
+e.preventDefault();
+const message=`درخواست سفارش کالامهر\nکالا: ${document.getElementById("product").value}\nتعداد: ${document.getElementById("quantity").value}\nنام: ${document.getElementById("customer").value}\nموبایل: ${document.getElementById("phone").value}\nآدرس: ${document.getElementById("address").value}\nتوضیحات: ${document.getElementById("details").value}`;
+let copied=false;try{await navigator.clipboard.writeText(message);copied=true;}catch(err){const area=document.createElement("textarea");area.value=message;document.body.appendChild(area);area.select();copied=document.execCommand("copy");area.remove();}
+document.getElementById("orderStatus").textContent=copied?"متن سفارش کپی شد؛ در صفحه روبیکا آن را جای‌گذاری و ارسال کنید.":"متن سفارش آماده نشد؛ لطفاً دوباره تلاش کنید.";
+if(copied)window.open("https://rubika.ir/lavaeih2018","_blank","noopener");
 });
 renderProducts();
-</script>
-</body>
-</html>
+</script></body></html>
