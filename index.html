@@ -107,8 +107,8 @@ footer strong{color:#f0d58e}
     </form>
     <p class="note" id="orderStatus">پس از آماده‌سازی، متن سفارش کپی می‌شود؛ آن را برای فروشگاه در روبیکا یا ایتا ارسال کنید.</p>
     <div class="contact">
-      <a class="btn" href="https://rubika.ir/LAVAEIH2018" target="_blank" rel="noopener">ورود به روبیکا</a>
-      <a class="btn" href="https://eitaa.com/LAVAEIH2018" target="_blank" rel="noopener">ورود به ایتا</a>
+      <a class="btn" href="https://rubika.ir/" target="_blank" rel="noopener">ورود به روبیکا</a>
+      <a class="btn" href="https://eitaa.com/" target="_blank" rel="noopener">ورود به ایتا</a>
     </div>
   </section>
 </main>
@@ -161,18 +161,14 @@ document.getElementById("orderForm").addEventListener("submit",async e=>{
  const message=`درخواست سفارش کالامهر\nکالا: ${document.getElementById("product").value}\nتعداد: ${document.getElementById("quantity").value}\nنام: ${document.getElementById("customer").value}\nموبایل: ${document.getElementById("phone").value}\nآدرس: ${document.getElementById("address").value}\nتوضیحات: ${document.getElementById("details").value}`;
  try{
    await navigator.clipboard.writeText(message);
-   document.getElementById("orderStatus").textContent="متن سفارش کپی شد. روی روبیکا یا ایتا بزنید و متن را در گفت‌وگوی فروشگاه جای‌گذاری و ارسال کنید.";
+   document.getElementById("orderStatus").textContent="متن سفارش کپی شد. وارد روبیکا یا ایتا شوید و آن را برای فروشگاه ارسال کنید.";
  }catch(err){
    const area=document.createElement("textarea");area.value=message;document.body.appendChild(area);area.select();
    document.execCommand("copy");area.remove();
-   document.getElementById("orderStatus").textContent="متن سفارش آماده و کپی شد؛ روی روبیکا یا ایتا بزنید و آن را در گفت‌وگوی فروشگاه جای‌گذاری و ارسال کنید.";
+   document.getElementById("orderStatus").textContent="متن سفارش آماده و کپی شد؛ آن را در پیام فروشگاه جای‌گذاری کنید.";
  }
 });
 renderProducts();
 </script>
-<section style="background:#e8f5e9;padding:20px;text-align:center;border-radius:12px;margin:20px">
-<h2>همکاری در فروش کالامهر</h2>
-<p>بدون خرید اولیه، با پورسانت فروش همکاری کنید.</p>
-<a href="https://eitaa.com/Lavaeih2018" style="background:#075b52;color:white;padding:12px 20px;border-radius:8px;text-decoration:none">درخواست همکاری تأمین‌کننده</a>
-</section></body>
+</body>
 </html>
