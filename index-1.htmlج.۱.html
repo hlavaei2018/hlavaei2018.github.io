@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="کالامهر؛ انتخاب کالا و ثبت درخواست خرید">
+<title>کالامهر | فروشگاه آنلاین</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f3;color:#203329;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+header{background:linear-gradient(120deg,#104b32,#1c7650);color:#fff;text-align:center;padding:28px 14px}
+header h1{margin:0;font-size:30px}header p{margin:4px 0 0}
+main{max-width:1000px;margin:auto;padding:14px}.box{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #183c2510}
+h2{color:#145b3b;margin:0 0 12px;font-size:21px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{text-align:center;border:1px solid #e3e9e4;border-radius:13px;overflow:hidden;padding:10px}
+.card img{width:100%;height:130px;object-fit:contain;border-radius:9px;background:#f2f6f1}
+.card h3{font-size:15px;margin:5px}.card p{font-size:12px;color:#68766d;margin:0 0 8px}
+button,.btn{background:#145b3b;color:white;border:0;border-radius:9px;padding:10px 14px;font:inherit;text-decoration:none;display:inline-block;cursor:pointer}
+.gold{background:#c69a42;color:#17251b}.links{display:flex;gap:10px;flex-wrap:wrap}
+label{display:block;margin-top:9px}input,textarea{width:100%;padding:11px;border:1px solid #d5dfd7;border-radius:9px;font:inherit;background:white}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:180px}
+#result{display:none;background:#f1f6f1;border:1px solid #d7e5d8;border-radius:12px;padding:12px;margin-top:14px}
+#orderText{white-space:pre-wrap;direction:rtl;overflow-wrap:anywhere}
+small,.muted{color:#68766d}footer{text-align:center;padding:18px;color:#68766d}
+</style></head>
+<body>
+<header><h1>کالامهر</h1><p>خرید آسان، انتخاب مطمئن</p></header>
+<main>
+<section class="box"><h2>به کالامهر خوش آمدید</h2><p>کالای موردنظرتان را انتخاب کنید. قیمت و موجودی پیش از خرید با شما هماهنگ می‌شود.</p></section>
+<section class="box"><h2>دسته‌بندی کالاها</h2><div class="grid">
+<div class="card"><img alt="موبایل" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Crect width='240' height='150' rx='15' fill='%23e7f1eb'/%3E%3Crect x='91' y='12' width='58' height='126' rx='10' fill='%23204c37'/%3E%3Crect x='97' y='21' width='46' height='103' rx='5' fill='%239dc8ad'/%3E%3Ccircle cx='120' cy='131' r='3' fill='white'/%3E%3C/svg%3E"><h3>موبایل و لوازم جانبی</h3><p>استعلام قیمت روز</p><button type="button" onclick="pick('موبایل و لوازم جانبی')">درخواست خرید</button></div>
+<div class="card"><img alt="هدفون" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Crect width='240' height='150' rx='15' fill='%23f0ebf7'/%3E%3Cpath d='M65 83V69a55 55 0 0 1 110 0v14' fill='none' stroke='%235c477e' stroke-width='13'/%3E%3Crect x='56' y='77' width='27' height='49' rx='12' fill='%235c477e'/%3E%3Crect x='157' y='77' width='27' height='49' rx='12' fill='%235c477e'/%3E%3C/svg%3E"><h3>هدفون و کالای دیجیتال</h3><p>استعلام قیمت روز</p><button type="button" onclick="pick('هدفون و کالای دیجیتال')">درخواست خرید</button></div>
+<div class="card"><img alt="لوازم خانه" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Crect width='240' height='150' rx='15' fill='%23f8efe5'/%3E%3Cpath d='M42 75L120 18l78 57v58H42z' fill='%23c99560'/%3E%3Cpath d='M102 133V88h36v45' fill='%23fff2df'/%3E%3C/svg%3E"><h3>لوازم خانه و آشپزخانه</h3><p>استعلام قیمت روز</p><button type="button" onclick="pick('لوازم خانه و آشپزخانه')">درخواست خرید</button></div>
+<div class="card"><img alt="کفش" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Crect width='240' height='150' rx='15' fill='%23e9eff8'/%3E%3Cpath d='M42 93q26 2 44-37l26 13q12 27 51 29 27 2 33 22H44q-15-7-2-27' fill='%234d668c'/%3E%3Cpath d='M45 118h151' stroke='%232d3e58' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E"><h3>پوشاک و کفش</h3><p>استعلام قیمت روز</p><button type="button" onclick="pick('پوشاک و کفش')">درخواست خرید</button></div>
+<div class="card"><img alt="ابزار" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Crect width='240' height='150' rx='15' fill='%23f5f0df'/%3E%3Cpath d='M67 42l26 26-47 47-26-26z' fill='%23a47b32'/%3E%3Cpath d='M91 68l65 65' stroke='%235d5034' stroke-width='17' stroke-linecap='round'/%3E%3Cpath d='M143 31l17-17 40 40-17 17z' fill='%236d7c72'/%3E%3C/svg%3E"><h3>ابزار و لوازم کاربردی</h3><p>استعلام قیمت روز</p><button type="button" onclick="pick('ابزار و لوازم کاربردی')">درخواست خرید</button></div>
+<div class="card"><img alt="سایر کالاها" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Crect width='240' height='150' rx='15' fill='%23e9f2f0'/%3E%3Crect x='54' y='43' width='132' height='88' rx='9' fill='%235c9b82'/%3E%3Cpath d='M54 65h132M90 43v88M151 43v88' stroke='%23e9f2f0' stroke-width='5'/%3E%3C/svg%3E"><h3>سایر کالاها</h3><p>درخواست کالای دلخواه</p><button type="button" onclick="pick('')">درخواست خرید</button></div>
+</div></section>
+<section class="box" id="order"><h2>ثبت درخواست خرید</h2>
+<form id="orderForm">
+<label for="product">نام کالا *</label><input id="product" required placeholder="مثلاً گوشی سامسونگ">
+<div class="row"><div><label for="name">نام و نام خانوادگی *</label><input id="name" required></div><div><label for="phone">شماره موبایل *</label><input id="phone" required inputmode="numeric" pattern="09[0-9]{9}" maxlength="11" placeholder="09123456789"></div></div>
+<div class="row"><div><label for="qty">تعداد *</label><input id="qty" type="number" min="1" value="1" required></div><div><label for="city">شهر *</label><input id="city" required></div></div>
+<label for="address">آدرس *</label><textarea id="address" rows="2" required></textarea>
+<label for="note">توضیحات (اختیاری)</label><textarea id="note" rows="2"></textarea>
+<p class="muted"><small>پس از آماده‌سازی، متن سفارش را کپی کنید و در گفت‌وگوی ایتا یا روبیکا ارسال کنید.</small></p>
+<button class="gold" type="submit">آماده‌سازی سفارش</button>
+</form>
+<div id="result"><strong>متن سفارش شما آماده است:</strong><p id="orderText"></p><div class="links"><button type="button" onclick="copyOrder()">کپی متن سفارش</button><a class="btn" href="https://eitaa.com/LAVAEIH2018" target="_blank" rel="noopener">بازکردن ایتا</a><a class="btn" href="https://rubika.ir/LAVAEIH2018" target="_blank" rel="noopener">بازکردن روبیکا</a></div><p id="copyStatus" class="muted"></p></div>
+</section>
+<section class="box"><h2>ارتباط با کالامهر</h2><div class="links"><a class="btn" href="https://eitaa.com/LAVAEIH2018" target="_blank" rel="noopener">پیام در ایتا</a><a class="btn" href="https://rubika.ir/LAVAEIH2018" target="_blank" rel="noopener">پیام در روبیکا</a><a class="btn gold" href="tel:09192550104">تماس: 09192550104</a></div></section>
+</main><footer>© کالامهر</footer>
+<script>
+let preparedOrder='';
+function pick(value){if(value)document.getElementById('product').value=value;document.getElementById('order').scrollIntoView({behavior:'smooth'});document.getElementById('product').focus();}
+document.getElementById('orderForm').addEventListener('submit',function(e){
+e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+preparedOrder='درخواست خرید از کالامهر\nنام کالا: '+v('product')+'\nنام و نام خانوادگی: '+v('name')+'\nموبایل: '+v('phone')+'\nتعداد: '+v('qty')+'\nشهر: '+v('city')+'\nآدرس: '+v('address')+'\nتوضیحات: '+(v('note')||'—');
+document.getElementById('orderText').textContent=preparedOrder;
+document.getElementById('result').style.display='block';
+document.getElementById('copyStatus').textContent='حالا «کپی متن سفارش» را بزنید، سپس ایتا یا روبیکا را باز و متن را ارسال کنید.';
+document.getElementById('result').scrollIntoView({behavior:'smooth'});
+});
+async function copyOrder(){
+try{await navigator.clipboard.writeText(preparedOrder);document.getElementById('copyStatus').textContent='متن کپی شد؛ وارد ایتا یا روبیکا شوید و در گفت‌وگو جای‌گذاری و ارسال کنید.';}
+catch(err){const t=document.createElement('textarea');t.value=preparedOrder;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();document.getElementById('copyStatus').textContent='متن سفارش انتخاب/کپی شد؛ آن را در ایتا یا روبیکا جای‌گذاری کنید.';}
+}
+</script></body></html>
