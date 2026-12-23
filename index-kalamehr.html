@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#145b3b">
+<title>کالامهر | فروشگاه آنلاین</title>
+<style>
+:root{--green:#145b3b;--dark:#103b2a;--gold:#c69a42;--bg:#f4f7f3}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#20352b;line-height:1.8}
+header{background:linear-gradient(135deg,var(--dark),#23734d);color:#fff;padding:30px 16px;text-align:center}
+header h1{font-size:32px;margin:0}header p{margin:5px 0 0;color:#e4eee8}
+.wrap{max-width:980px;margin:auto;padding:16px}
+.panel{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 18px #102c1b12}
+h2{margin:0 0 12px;color:var(--green);font-size:21px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.card{border:1px solid #e4ebe5;border-radius:13px;padding:14px;text-align:center;background:#fff}
+.icon{font-size:42px;background:#f1f6f1;border-radius:12px;padding:10px}
+.card h3{font-size:16px;margin:8px 0 2px}.price{font-size:13px;color:#68776d}
+button,.btn{border:0;border-radius:9px;background:var(--green);color:#fff;padding:11px 16px;font:inherit;text-decoration:none;display:inline-block;cursor:pointer}
+.gold{background:var(--gold);color:#1e2a20}.links{display:flex;flex-wrap:wrap;gap:9px}
+label{display:block;margin:10px 0 4px;font-size:14px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d6e0d8;border-radius:9px;font:inherit;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+small,.hint{color:#68776d;font-size:12px}
+footer{text-align:center;padding:18px;color:#718078;font-size:13px}
+@media(max-width:560px){.row{grid-template-columns:1fr}header h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>کالامهر</h1>
+  <p>خرید آسان، انتخاب مطمئن، ارتباط مستقیم</p>
+</header>
+<main class="wrap">
+  <section class="panel">
+    <h2>به کالامهر خوش آمدید</h2>
+    <p>محصول موردنظرتان را انتخاب کنید و فرم سفارش را بفرستید. برای قیمت و موجودی روز، پس از دریافت سفارش با شما هماهنگ می‌کنیم.</p>
+  </section>
+
+  <section class="panel">
+    <h2>دسته‌بندی کالاها</h2>
+    <div class="products">
+      <article class="card"><div class="icon">📱</div><h3>موبایل و لوازم جانبی</h3><div class="price">استعلام قیمت روز</div><button type="button" onclick="choose('موبایل و لوازم جانبی')">انتخاب کالا</button></article>
+      <article class="card"><div class="icon">🏠</div><h3>لوازم خانه و آشپزخانه</h3><div class="price">استعلام قیمت روز</div><button type="button" onclick="choose('لوازم خانه و آشپزخانه')">انتخاب کالا</button></article>
+      <article class="card"><div class="icon">🎧</div><h3>کالای دیجیتال</h3><div class="price">استعلام قیمت روز</div><button type="button" onclick="choose('کالای دیجیتال')">انتخاب کالا</button></article>
+      <article class="card"><div class="icon">🧰</div><h3>ابزار و لوازم کاربردی</h3><div class="price">استعلام قیمت روز</div><button type="button" onclick="choose('ابزار و لوازم کاربردی')">انتخاب کالا</button></article>
+      <article class="card"><div class="icon">👟</div><h3>پوشاک و کفش</h3><div class="price">استعلام قیمت روز</div><button type="button" onclick="choose('پوشاک و کفش')">انتخاب کالا</button></article>
+      <article class="card"><div class="icon">🛍️</div><h3>سایر کالاها</h3><div class="price">درخواست کالای دلخواه</div><button type="button" onclick="choose('سایر کالاها')">انتخاب کالا</button></article>
+    </div>
+  </section>
+
+  <section class="panel" id="order">
+    <h2>ثبت درخواست خرید</h2>
+    <form id="orderForm">
+      <label for="product">نام کالا</label>
+      <input id="product" name="product" required placeholder="نام کالا یا دسته‌بندی">
+      <div class="row">
+        <div><label for="name">نام و نام خانوادگی</label><input id="name" name="name" required autocomplete="name"></div>
+        <div><label for="phone">شماره موبایل</label><input id="phone" name="phone" required inputmode="tel" pattern="09[0-9]{9}" placeholder="09123456789"></div>
+      </div>
+      <div class="row">
+        <div><label for="qty">تعداد</label><input id="qty" name="qty" type="number" min="1" value="1" required></div>
+        <div><label for="city">شهر</label><input id="city" name="city" placeholder="شهر محل تحویل"></div>
+      </div>
+      <label for="address">آدرس</label><textarea id="address" name="address" rows="2" required placeholder="آدرس کامل برای هماهنگی"></textarea>
+      <label for="note">توضیحات (اختیاری)</label><textarea id="note" name="note" rows="2" placeholder="رنگ، مدل یا توضیح دیگر"></textarea>
+      <p class="hint">با زدن دکمه، متن سفارش آماده می‌شود؛ در صفحه اشتراک‌گذاری، ایتا یا روبیکا را انتخاب و ارسال کنید.</p>
+      <button type="submit" class="gold">آماده‌سازی و ارسال سفارش</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel">
+    <h2>ارتباط با کالامهر</h2>
+    <div class="links">
+      <a class="btn" href="https://eitaa.com/LAVAEIH2018" target="_blank" rel="noopener">پیام در ایتا</a>
+      <a class="btn" href="https://rubika.ir/LAVAEIH2018" target="_blank" rel="noopener">پیام در روبیکا</a>
+      <a class="btn gold" href="tel:09192550104">تماس: 09192550104</a>
+    </div>
+  </section>
+</main>
+<footer>© کالامهر — برای استعلام قیمت و موجودی پیام دهید.</footer>
+<script>
+function choose(value){
+  document.getElementById('product').value=value;
+  document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  document.getElementById('name').focus({preventScroll:true});
+}
+document.getElementById('orderForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const f=new FormData(this);
+  const msg=[
+    'درخواست خرید از سایت کالامهر',
+    'کالا: '+f.get('product'),
+    'نام: '+f.get('name'),
+    'موبایل: '+f.get('phone'),
+    'تعداد: '+f.get('qty'),
+    'شهر: '+(f.get('city')||'—'),
+    'آدرس: '+f.get('address'),
+    'توضیحات: '+(f.get('note')||'—')
+  ].join('\n');
+  const status=document.getElementById('status');
+  try{
+    if(navigator.share){
+      await navigator.share({title:'سفارش کالامهر',text:msg});
+      status.textContent='متن سفارش برای اشتراک‌گذاری آماده شد. ایتا یا روبیکا را انتخاب و ارسال کنید.';
+    }else{
+      await navigator.clipboard.writeText(msg);
+      status.textContent='متن سفارش کپی شد. وارد ایتا یا روبیکا شوید و آن را برای کالامهر بفرستید.';
+    }
+  }catch(err){
+    status.textContent='ارسال لغو شد. اطلاعات فرم پاک نشده؛ دوباره تلاش کنید یا متن سفارش را کپی کنید.';
+  }
+});
+</script>
+</body>
+</html>
