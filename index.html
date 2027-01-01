@@ -1,93 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>کالامهر | مقایسه قیمت</title>
+<meta name="theme-color" content="#102a43">
+<title>بازار هوشمند کالا مهر | خرید هوشمند</title>
+<meta name="description" content="بازار هوشمند کالا مهر؛ معرفی کالاهای کاربردی و منتخب با امکان استعلام و ثبت سفارش.">
 <style>
-body{margin:0;background:#f7f3e9;font-family:tahoma;color:#12483f}
-header{background:#075247;color:white;padding:25px;text-align:center}
-h1{color:#e4bd61}
-main{padding:20px;text-align:center}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:white;border-radius:15px;padding:20px;box-shadow:0 2px 10px #ddd}
-.icon{font-size:48px}
-button{background:#d9ad50;border:0;border-radius:8px;padding:12px;margin:5px;cursor:pointer}
-a{color:#075247;text-decoration:none}
-footer{background:#075247;color:white;padding:20px;text-align:center;margin-top:30px}
+:root{--navy:#102a43;--blue:#176b87;--gold:#e5ad43;--cream:#fffaf0;--ink:#172b3a;--muted:#647786;--line:#e7edf1}
+*{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}
+a{text-decoration:none;color:inherit}.wrap{width:min(1120px,92%);margin:auto}
+header{background:linear-gradient(120deg,#102a43,#176b87);color:white;padding:18px 0 56px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:24px}
+.navlinks{display:flex;gap:20px;font-size:14px;color:#e5eef3}
+.hero{padding:48px 0 8px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:28px}
+.kicker{color:#ffd98b;font-size:13px;font-weight:bold}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.45;margin:10px 0}
+.hero p{color:#e0eaf0;max-width:620px;margin:0 0 22px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:12px;font-weight:bold;font-size:14px;border:1px solid transparent;cursor:pointer}
+.btn.gold{background:var(--gold);color:#182d3e}.btn.ghost{border-color:#9bb8c8;color:white}
+.hero-card{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:24px;text-align:center}
+.hero-icon{font-size:74px;line-height:1.4}.hero-card strong{display:block;font-size:18px}.hero-card small{color:#d8e6ed}
+main{padding:34px 0 60px}
+.notice{background:#fff5df;border:1px solid #f3dfb5;border-radius:14px;padding:12px 16px;color:#684c18;font-size:13px;margin-bottom:28px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 16px}
+h2{font-size:23px;margin:0;color:var(--navy)}.sub{font-size:13px;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.category{background:white;border:1px solid var(--line);border-radius:16px;padding:17px 10px;text-align:center;font-weight:bold;font-size:14px}
+.category span{display:block;font-size:27px;margin-bottom:5px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.product{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.product-art{height:142px;display:grid;place-items:center;background:linear-gradient(135deg,#edf5f7,#fff5df);font-size:52px}
+.product-body{padding:14px}.product h3{font-size:15px;margin:0 0 6px}.product p{font-size:12px;color:var(--muted);margin:0 0 12px;min-height:44px}
+.product .btn{width:100%;background:var(--navy);color:white}
+.tag{display:inline-block;background:#eaf3f6;color:#17617b;border-radius:20px;padding:3px 9px;font-size:11px;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}
+.step b{color:var(--blue);font-size:22px}
+.contact{background:var(--navy);color:white;border-radius:22px;padding:26px;margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.contact p{margin:4px 0 0;color:#d4e2e9;font-size:13px}
+.contact-links{display:flex;gap:8px;flex-wrap:wrap}.contact-links .btn{background:white;color:var(--navy)}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero-card{display:none}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.navlinks{display:none}}
+@media(max-width:420px){.products{grid-template-columns:1fr 1fr}.product-art{height:110px}.product-body{padding:10px}.product h3{font-size:13px}.btn{font-size:12px;padding:10px 12px}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>کالامهر</h1>
-<p>هر کالا، یک انتخاب هوشمند</p>
+ <div class="wrap">
+  <nav>
+   <a class="brand" href="#"><span class="logo">ک</span><span>بازار هوشمند کالا مهر</span></a>
+   <div class="navlinks"><a href="#categories">دسته‌بندی‌ها</a><a href="#products">محصولات</a><a href="#contact">ثبت سفارش</a></div>
+  </nav>
+  <section class="hero">
+   <div>
+    <div class="kicker">انتخاب هوشمندانه، خرید آسان</div>
+    <h1>کالای کاربردی را<br>هوشمندانه پیدا کن.</h1>
+    <p>معرفی کالاهای منتخب با لینک خرید مستقیم از فروشگاه همکار؛ قیمت و موجودی در صفحه مقصد نمایش داده می‌شود.</p>
+    <div class="actions"><a class="btn gold" href="#products">دیدن محصولات</a><a class="btn ghost" href="#contact">ارتباط و سفارش</a></div>
+   </div>
+   <div class="hero-card"><div class="hero-icon">🛍️</div><strong>بازار هوشمند کالا مهر</strong><small>محصولات منتخب، معرفی شفاف، سفارش آسان</small></div>
+  </section>
+ </div>
 </header>
-
-<main>
-<h2>محصولات منتخب و پرفروش</h2>
-<p>قیمت‌ها را در سه فروشگاه مقایسه کنید.</p>
-
-<div class="products">
-
-<div class="card">
-<div class="icon">📱</div>
-<h3>گوشی موبایل</h3>
-<p>مقایسه قیمت گوشی‌های پرفروش</p>
-<div class="links" data-q="گوشی موبایل"></div>
-</div>
-
-<div class="card">
-<div class="icon">📺</div>
-<h3>تلویزیون</h3>
-<p>بررسی قیمت تلویزیون</p>
-<div class="links" data-q="تلویزیون"></div>
-</div>
-
-<div class="card">
-<div class="icon">💻</div>
-<h3>لپ‌تاپ</h3>
-<p>انتخاب لپ‌تاپ مناسب</p>
-<div class="links" data-q="لپ تاپ"></div>
-</div>
-
-<div class="card">
-<div class="icon">🎧</div>
-<h3>هندزفری</h3>
-<p>مقایسه قیمت هندزفری</p>
-<div class="links" data-q="هندزفری"></div>
-</div>
-
-<div class="card">
-<div class="icon">🔋</div>
-<h3>پاوربانک</h3>
-<p>بررسی قیمت پاوربانک</p>
-<div class="links" data-q="پاوربانک"></div>
-</div>
-
-<div class="card">
-<div class="icon">🧹</div>
-<h3>جاروبرقی</h3>
-<p>مقایسه قیمت جاروبرقی</p>
-<div class="links" data-q="جاروبرقی"></div>
-</div>
-
-</div>
+<main class="wrap">
+ <div class="notice">شفافیت خرید: خرید و پرداخت در سایت فروشنده انجام می‌شود. ممکن است کالامهر از خریدهای ثبت‌شده از طریق لینک همکاری، کمیسیون دریافت کند؛ قیمت برای خریدار افزایش نمی‌یابد. قیمت، موجودی و ارسال را در صفحه فروشنده بررسی کنید.</div>
+ <section id="categories">
+  <div class="section-head"><div><h2>دسته‌بندی‌ها</h2><div class="sub">چند گروه پرکاربرد برای شروع فروشگاه</div></div></div>
+  <div class="categories">
+   <a class="category" href="#products"><span>🏠</span>خانه و آشپزخانه</a>
+   <a class="category" href="#products"><span>📱</span>لوازم جانبی موبایل</a>
+   <a class="category" href="#products"><span>🧰</span>ابزار و فنی</a>
+   <a class="category" href="#products"><span>🧹</span>نظافت و نظم‌دهنده</a>
+   <a class="category" href="#products"><span>🎁</span>هدیه و کاربردی</a>
+  </div>
+ </section>
+ <section id="products">
+  <div class="section-head"><div><h2>ویترین محصولات</h2><div class="sub">محصول دارای لینک همکاری در فروش</div></div></div>
+  <div class="products">
+   <article class="product"><div class="product-art">🔦</div><div class="product-body"><span class="tag">ابزار و کاربردی</span><h3>لیزر پوینتر کینگ لیزر مدل ML-303</h3><p>برای مشاهده مشخصات کامل، قیمت روز و موجودی، وارد صفحه فروشنده شوید.</p><a class="btn" href="https://aflo.ir/cI92gckqbX" target="_blank" rel="nofollow sponsored noopener">مشاهده کالا و خرید</a></div></article>
+  </div>
+ </section>
+ <section>
+  <div class="section-head"><div><h2>روش ثبت سفارش</h2><div class="sub">ساده و شفاف</div></div></div>
+  <div class="steps">
+   <div class="step"><b>۰۱</b><h3>انتخاب کالا</h3><div class="sub">روی دکمه مشاهده کالا بزنید.</div></div>
+   <div class="step"><b>۰۲</b><h3>استعلام</h3><div class="sub">قیمت، موجودی و شرایط ارسال را در صفحه فروشنده بررسی کنید.</div></div>
+   <div class="step"><b>۰۳</b><h3>ثبت نهایی</h3><div class="sub">پرداخت و تکمیل سفارش در سایت فروشنده انجام می‌شود.</div></div>
+  </div>
+ </section>
+ <section class="contact" id="contact">
+  <div><h2 style="color:white">ارتباط و ثبت درخواست</h2><p>شناسه اعلام‌شده: @lavaeih2018</p></div>
+  <div class="contact-links">
+   <a class="btn" href="https://t.me/lavaeih2018" target="_blank" rel="noopener">تلگرام</a>
+   <a class="btn" href="https://eitaa.com/lavaeih2018" target="_blank" rel="noopener">ایتا</a>
+   <a class="btn" href="https://rubika.ir/lavaeih2018" target="_blank" rel="noopener">روبیکا</a>
+  </div>
+ </section>
 </main>
-
-<footer>
-کالامهر؛ خرید هوشمند، انتخاب مطمئن
-</footer>
-
-<script>
-document.querySelectorAll('.links').forEach(box=>{
-let q=encodeURIComponent(box.dataset.q);
-box.innerHTML=
-'<a href="https://www.digikala.com/search/?q='+q+'" target="_blank"><button>دیجی‌کالا</button></a>'+
-'<a href="https://torob.com/search/?query='+q+'" target="_blank"><button>ترب</button></a>'+
-'<a href="https://divar.ir/s/iran?q='+q+'" target="_blank"><button>دیوار</button></a>';
-});
-</script>
-
+<footer>© بازار هوشمند کالا مهر — خرید در سایت فروشنده انجام می‌شود؛ کالامهر ممکن است از خرید واجد شرایط کمیسیون دریافت کند.</footer>
 </body>
 </html>
